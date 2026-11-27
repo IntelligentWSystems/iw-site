@@ -360,9 +360,10 @@ footer small { font-size:13px; }
         </div>
         <label for="cType">What kind of business?<select id="cType" name="type"><option>Landscaping or property care</option><option>Painting or trades</option><option>Cleaning</option><option>Sports, camps or lessons</option><option>Other</option></select></label>
         <label for="cMsg">What eats most of your time?<textarea id="cMsg" name="message" placeholder="Missed calls, chasing quotes, invoices, getting started with AI..."></textarea></label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn" type="submit">Request my check-up</button>
-        <p class="formnote">Template form. Connect it to the CRM form before launch.</p>
-        <p class="sent" id="sentMsg" hidden>Preview only: this template form isn&rsquo;t connected yet.</p>
+        <p class="sent" id="sentMsg" role="status" hidden>Thank you. We got your request and will be in touch soon.</p>
+        <p class="sent" id="errMsg" role="alert" hidden></p>
       </form>
     </div>
   </section>
@@ -376,10 +377,22 @@ footer small { font-size:13px; }
 </footer>
 
 <script>
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('sentMsg').hidden = false;
-});
+(function () {
+  var f = document.getElementById('contactForm'), btn = f.querySelector('button[type=submit]');
+  var ok = document.getElementById('sentMsg'), err = document.getElementById('errMsg');
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzcTVv_LugiB8lim9TmVgHC7BG7wug9SnYFvvggbdMQHh9OPhGvhneFJ2mneuibPc9E/exec';
+  function fail(m) { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = 'Request my check-up'; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); ok.hidden = true; err.hidden = true;
+    var name = f.elements['name'].value.trim(), email = f.elements['email'].value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { fail('Please add your name and a valid email.'); return; }
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var body = new URLSearchParams(new FormData(f)); body.set('source', 'Website check-up form');
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+      f.reset(); ok.hidden = false; btn.disabled = false; btn.textContent = 'Request my check-up';
+    }).catch(function () { fail('Something went wrong. Please email info@intelligentworkflowsystems.com.'); });
+  });
+})();
 </script>
 
 <script>
