@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your website questionnaire | Intelligent Workflow Systems</title>
+<link rel="icon" href="https://intelligentworkflowsystems.com/img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#111111;--red:#E10E2B;--deep:#B00A20;--muted:#55575A;--cloud:#F5F5F5;--line:#DCDCE0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cloud);color:var(--ink);font:16px/1.55 "IBM Plex Sans",Arial,sans-serif}
+h1,h2,.btn,.step{font-family:Montserrat,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff;border-bottom:5px solid var(--red);padding:26px 0 30px}
+.word{font:800 15px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.5px;margin-bottom:22px}
+.word span{color:var(--red)}
+h1{font-size:30px;line-height:1.18;margin:0 0 10px}
+header p{margin:0;color:#D6D6DA}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;font-weight:600}
+.facts span::before{content:"\2713";color:var(--red);margin-right:6px}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;font-weight:600}
+#bar i{display:block;height:6px;background:var(--cloud);border-radius:99px;margin-top:6px;overflow:hidden}
+#bar b{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+fieldset{border:0;background:#fff;margin:22px 0;padding:24px 22px 8px;border-radius:10px;border-top:4px solid var(--ink);min-width:0}
+legend{float:left;width:100%;padding:0}
+.step{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+h2{font-size:21px;margin:4px 0 4px}
+.why{color:var(--muted);margin:0 0 18px;font-size:15px}
+.f{clear:both;margin:0 0 18px}
+label,.q{display:block;font-weight:600;margin-bottom:5px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:14px;margin:-2px 0 6px}
+.req{color:var(--red)}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1px solid #B9B9C0;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.bad{border-color:var(--red)!important;background:#FDECEE!important}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{font-weight:500;border:1px solid #B9B9C0;border-radius:99px;padding:8px 14px;margin:0;cursor:pointer;font-size:15px}
+.opts input{accent-color:var(--red);margin:0 6px 0 0;vertical-align:-1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:2px}
+.drop{border:2px dashed #B9B9C0;border-radius:8px;padding:16px;background:var(--cloud)}
+.drop input{width:100%;font:inherit}
+.files{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.files li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.files button{border:0;background:none;color:var(--deep);font:600 14px "IBM Plex Sans",Arial;cursor:pointer}
+.note{background:#FDECEE;border-left:4px solid var(--red);padding:10px 14px;margin:0 0 18px;font-size:15px;clear:both}
+.btn{display:block;width:100%;font-size:17px;font-weight:800;background:var(--red);color:#fff;border:0;border-radius:6px;padding:17px;cursor:pointer;text-transform:uppercase;letter-spacing:.6px}
+.btn:hover{background:var(--deep)}
+.btn:disabled{opacity:.6;cursor:wait}
+#msg{font-weight:600;color:var(--deep);min-height:24px;text-align:center}
+.hp{position:absolute;left:-9999px}
+#done{display:none;background:#fff;border-top:5px solid var(--red);border-radius:10px;padding:30px 24px;margin:26px 0}
+footer{background:var(--ink);color:#CFCFD4;font-size:13px;padding:22px 0;margin-top:30px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="word">INTELLIGENT <span>WORKFLOW</span> SYSTEMS</div>
+  <h1 id="title">Let's build a website that brings you work</h1>
+  <p>Just what we need to build your site. We take it from there.</p>
+  <div class="facts"><span>About 5 minutes</span><span>Only <b>*</b> items are required</span><span>Your typing saves on this device</span></div>
+</div></header>
+<div id="bar"><div class="wrap"><span id="pct">0% complete</span><i><b id="fill"></b></i></div></div>
+
+<main class="wrap">
+<form id="form" novalidate></form>
+<div id="done"><h2>Got it. Thank you.</h2><p id="doneText"></p></div>
+</main>
+<footer><div class="wrap">Intelligent Workflow Systems &middot; PO Box 477, Cummaquid, MA 02537<br><a href="mailto:info@intelligentworkflowsystems.com">info@intelligentworkflowsystems.com</a> &middot; <a href="https://intelligentworkflowsystems.com">intelligentworkflowsystems.com</a></div></footer>
+
+<script>
+// Paste the Apps Script web-app address here. Empty = preview mode: nothing is sent.
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHTV7jQ_U0JFvvDIvEOnnfCLW83H_4JmcJauNyMj6aLkwgvV_-BWxO7pp4oR19j7E/exec';
+var MAX_FILES = 30, MAX_BYTES = 10 * 1024 * 1024;
+
+// [id, label, type, options] ; type: text, email, tel, area, radio, multi, select, files, check, note
+// options: {r:required, h:hint, o:[choices]}
+var SECTIONS = [
+ ['Your business', 'The basics your customers will see.', [
+  ['business','Business name','text',{r:1}],
+  ['contact','Your name','text',{r:1}],
+  ['phone','Phone number to show on your site','tel',{r:1}],
+  ['email','Email where quote requests should go','email',{r:1}],
+  ['hours','Business hours','text']
+ ]],
+ ['What goes on your site', 'Short answers are fine. We will polish the wording.', [
+  ['services','Services you offer','area',{r:1,h:'One per line. Put the work you want most at the top.'}],
+  ['towns','Towns you serve','text',{r:1}],
+  ['about','Why do customers choose you?','area',{h:'A sentence or two. Include how long you have been in business, and any license or insurance you want shown.'}],
+  ['sample','Anything you would change on the sample we sent?','area']
+ ]],
+ ['Photos and reviews', 'Real photos of your work are what sell.', [
+  ['logo','Your logo','files',{h:'Skip if you do not have one.'}],
+  ['work','Photos of your work','files',{h:'Around 6 is great.'}],
+  ['reviews','Reviews you want shown','area',{h:'Paste up to 5 reviews with the customer names, or a link to your Google listing.'}]
+ ]],
+ ['Web address and finish', 'Please never type passwords here.', [
+  ['domain','Your web address, if you own one, and where you bought it','text',{h:'"Not sure" is fine. We will help.'}],
+  ['newdomain','Need a new web address? List up to 3 choices, favorite first','area',{h:'Example: yourbusiness.com. We will check them, but we cannot guarantee any name is available.'}],
+  ['social','Facebook or Instagram links to include','text'],
+  ['anything','Anything else we should know?','area'],
+  ['rights','I own these photos and logo, or have permission to use them, and the reviews I shared may be quoted.','check',{r:1}],
+  ['terms','I understand the website is $298, paid only after I approve it. Hosting is included for the first year; after that, ongoing management has a yearly fee or I can take the site over.','check',{r:1}],
+  ['feedback','If I am happy with my site, you may ask me for a short testimonial.','check']
+ ]]
+];
+
+var form = document.getElementById('form'), picked = {}, sending = false;
+function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
+
+SECTIONS.forEach(function (s, i) {
+  var fs = el('fieldset'), lg = el('legend');
+  lg.appendChild(el('div', {class:'step'}, 'Step ' + (i + 1) + ' of ' + SECTIONS.length));
+  lg.appendChild(el('h2', {}, s[0])); lg.appendChild(el('p', {class:'why'}, s[1])); fs.appendChild(lg);
+  s[2].forEach(function (q) {
+    var id = q[0], type = q[2], o = q[3] || {}, box = el('div', {class:'f', 'data-id':id});
+    if (type === 'note') { fs.appendChild(el('div', {class:'note'}, q[1])); return; }
+    if (type === 'check') {
+      var l = el('label', {class:'check'}); l.appendChild(el('input', {type:'checkbox', name:id}));
+      var sp = el('span', {}, q[1] + ' '); if (o.r) sp.appendChild(el('span', {class:'req'}, '*')); l.appendChild(sp); box.appendChild(l);
+    } else {
+      var group = type === 'radio' || type === 'multi';
+      var lab = el(group ? 'div' : 'label', group ? {class:'q'} : {for:id}, q[1] + ' ');
+      if (o.r) lab.appendChild(el('span', {class:'req'}, '*')); box.appendChild(lab);
+      if (o.h) box.appendChild(el('span', {class:'hint'}, o.h));
+      if (group) {
+        var wrap = el('div', {class:'opts'});
+        o.o.forEach(function (v) { var c = el('label'); c.appendChild(el('input', {type: type === 'radio' ? 'radio' : 'checkbox', name:id, value:v})); c.appendChild(document.createTextNode(v)); wrap.appendChild(c); });
+        box.appendChild(wrap);
+      } else if (type === 'files') {
+        var d = el('div', {class:'drop'}), inp = el('input', {type:'file', id:id, multiple:'', accept:'image/*,.heic,.pdf'});
+        picked[id] = []; var ul = el('ul', {class:'files'});
+        inp.addEventListener('change', (function (id, ul) { return function () {
+          Array.prototype.forEach.call(this.files, function (f) {
+            if (f.size > MAX_BYTES && !/^image\/(jpeg|png|webp)$/.test(f.type)) return say(f.name + ' is over 10 MB. Please email it to us instead.');
+            if (total() >= MAX_FILES) return say('That is the ' + MAX_FILES + '-file limit. Email us any extras.');
+            picked[id].push(f);
+          });
+          this.value = ''; list(id, ul); progress();
+        }; })(id, ul));
+        d.appendChild(inp); d.appendChild(ul); box.appendChild(d);
+      } else box.appendChild(el(type === 'area' ? 'textarea' : 'input', type === 'area' ? {id:id, name:id, maxlength:'3000'} : {id:id, name:id, type:type, maxlength:'300'}));
+    }
+    fs.appendChild(box);
+  });
+  form.appendChild(fs);
+});
+var hp = el('input', {type:'text', name:'website', class:'hp', tabindex:'-1', autocomplete:'off', 'aria-hidden':'true'}); form.appendChild(hp);
+var btn = el('button', {type:'submit', class:'btn'}, 'Send my answers'); form.appendChild(btn);
+var msg = el('p', {id:'msg', role:'status'}); form.appendChild(msg);
+
+function say(t) { msg.textContent = t; }
+function total() { return Object.keys(picked).reduce(function (n, k) { return n + picked[k].length; }, 0); }
+function list(id, ul) {
+  ul.textContent = '';
+  picked[id].forEach(function (f, i) {
+    var li = el('li'); li.appendChild(el('span', {}, f.name));
+    var x = el('button', {type:'button'}, 'Remove'); x.onclick = function () { picked[id].splice(i, 1); list(id, ul); progress(); };
+    li.appendChild(x); ul.appendChild(li);
+  });
+}
+function value(id, type) {
+  if (type === 'files') return picked[id].length ? picked[id].length + ' file(s)' : '';
+  var n = form.querySelectorAll('[name="' + id + '"]');
+  if (type === 'radio' || type === 'multi') return Array.prototype.filter.call(n, function (x) { return x.checked; }).map(function (x) { return x.value; }).join(', ');
+  if (type === 'check') return n[0].checked ? 'Yes' : '';
+  return n[0].value.trim();
+}
+function each(fn) { SECTIONS.forEach(function (s) { s[2].forEach(function (q) { if (q[2] !== 'note') fn(q, s[0]); }); }); }
+
+var KEY = 'iw-intake' + location.search;
+function progress() {
+  var n = 0, d = 0; each(function (q) { n++; if (value(q[0], q[2])) d++; });
+  var p = Math.round(d / n * 100); document.getElementById('pct').textContent = p + '% complete'; document.getElementById('fill').style.width = p + '%';
+}
+function save() { var o = {}; each(function (q) { if (q[2] !== 'files') o[q[0]] = value(q[0], q[2]); }); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+function restore() {
+  var o = {}; try { o = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  each(function (q) {
+    var v = o[q[0]], t = q[2]; if (!v || t === 'files') return;
+    var n = form.querySelectorAll('[name="' + q[0] + '"]');
+    if (t === 'radio' || t === 'multi') Array.prototype.forEach.call(n, function (x) { x.checked = v.split(', ').indexOf(x.value) >= 0; });
+    else if (t === 'check') n[0].checked = true; else n[0].value = v;
+  });
+  var b = new URLSearchParams(location.search).get('b');
+  if (b) { document.getElementById('title').textContent = "Let's build " + b.slice(0, 80) + "'s new website"; var f = document.getElementById('business'); if (!f.value) f.value = b.slice(0, 160); }
+}
+form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) { e.target.classList.remove('bad'); } save(); progress(); });
+
+function post(data) {
+  if (!ENDPOINT) return new Promise(function (ok) { setTimeout(function () { ok({ok:true}); }, 60); });
+  // text/plain keeps this a "simple" request, which Apps Script accepts from another site.
+  return fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+    .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Not accepted'); return j; });
+}
+function readB64(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = no; r.readAsDataURL(blob); }); }
+// Large photos are scaled to 2400 px so phone uploads stay quick. Anything the browser cannot read goes up as is.
+function shrink(file) {
+  if (!/^image\/(jpeg|webp)$/.test(file.type) && !(file.type === 'image/png' && file.size > MAX_BYTES)) return Promise.resolve(file);
+  if (file.size < 1500000 || !window.createImageBitmap) return Promise.resolve(file);
+  return createImageBitmap(file, {imageOrientation:'from-image'}).then(function (b) {
+    var k = Math.min(1, 2400 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+    c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    return new Promise(function (ok) { c.toBlob(function (out) { ok(out ? new File([out], file.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'}) : file); }, 'image/jpeg', 0.86); });
+  }).catch(function () { return file; });
+}
+
+var sid = null, sentFiles = new Set();
+form.addEventListener('submit', function (e) {
+  e.preventDefault(); if (sending) return;
+  var first = null;
+  each(function (q) {
+    var o = q[3] || {}, box = form.querySelector('[data-id="' + q[0] + '"]'), v = value(q[0], q[2]);
+    var bad = (o.r && !v) || (q[2] === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+    var t = box.querySelector('input,textarea'); t.classList.toggle('bad', !!bad); if (bad && !first) first = box;
+  });
+  if (first) { first.scrollIntoView({behavior:'smooth', block:'center'}); first.querySelector('input,textarea').focus({preventScroll:true}); return say('Please complete the highlighted items.'); }
+  sending = true; btn.disabled = true; say('Sending your answers...');
+  var answers = []; each(function (q, section) { answers.push({section:section, label:q[1], value:value(q[0], q[2])}); });
+  var queue = []; Object.keys(picked).forEach(function (k) { picked[k].forEach(function (f) { queue.push({kind:k, file:f}); }); });
+  var start = Promise.resolve();
+  if (!sid) {
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+    start = post({action:'submit', sid:id, website:hp.value, business:value('business','text'), contact:value('contact','text'), email:value('email','email'), phone:value('phone','tel'), answers:answers}).then(function () { sid = id; });
+  }
+  var failed = [];
+  queue.reduce(function (chain, item, i) {
+    return chain.then(function () {
+      if (sentFiles.has(item.file)) return;
+      say('Uploading file ' + (i + 1) + ' of ' + queue.length + '. Please keep this page open.');
+      return shrink(item.file).then(function (f) {
+        if (f.size > MAX_BYTES) throw new Error('too big');
+        return readB64(f).then(function (data) { return post({action:'file', sid:sid, kind:item.kind, name:f.name, type:f.type, data:data}); });
+      }).then(function () { sentFiles.add(item.file); }).catch(function () { failed.push(item.file.name); });
+    });
+  }, start).then(function () {
+    if (failed.length && !btn.dataset.retried) { btn.dataset.retried = '1'; throw new Error('These did not upload: ' + failed.join(', ') + '. Press the button to try again.'); }
+    return post({action:'finish', sid:sid, failed:failed});
+  }).then(function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    form.style.display = 'none'; document.getElementById('bar').style.display = 'none'; document.getElementById('done').style.display = 'block';
+    document.getElementById('doneText').textContent = (ENDPOINT ? 'We have your answers and will be in touch with next steps.' : 'PREVIEW MODE: nothing was sent.') + (failed.length ? ' Please email these files to info@intelligentworkflowsystems.com: ' + failed.join(', ') : '');
+    window.scrollTo(0, 0);
+  }).catch(function (err) {
+    sending = false; btn.disabled = false;
+    say(/did not upload/.test(err.message) ? err.message : 'That did not go through. Please try again, or email info@intelligentworkflowsystems.com.');
+  });
+});
+restore(); progress();
+</script>
+</body>
+</html>
