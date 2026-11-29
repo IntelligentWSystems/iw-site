@@ -497,7 +497,7 @@ b[1].addEventListener('click',function(){clearInterval(timer);show(true)});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){show(!art.classList.contains('after'))},3500);
 
 var seg=document.getElementById('bap-seg'),duo=document.getElementById('bap-duo'),flip=document.createElement('button');
-flip.type='button';flip.className='flip';duo.after(flip);
+flip.type='button';flip.className='flip';var box=document.createElement('div');duo.before(box);box.append(duo,flip);
 var hint=document.createElement('p');hint.className='taphint';hint.textContent='Tap any line to see more.';seg.after(hint);
 function label(){var a=duo.dataset.view==='after';flip.innerHTML=a?'&larr; Back to a typical week':'See it fixed &rarr;';flip.classList.toggle('back',a)}
 flip.addEventListener('click',function(){var to=duo.dataset.view==='after'?'before':'after';seg.querySelector('[data-v="'+to+'"]').click();
