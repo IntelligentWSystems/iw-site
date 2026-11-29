@@ -29,8 +29,8 @@
 
 :root { --bg:#FFFFFF; --ground:#F5F5F5; --fg:#111111; --muted:#55575A; --line:#E2E2E4; --red:#E10E2B; --red-deep:#B00A20; --red-soft:#FDECEE; --card:#FFFFFF; --invert-bg:#111111; --invert-fg:#FFFFFF;
   --display:"Montserrat","Arial Black",Arial,sans-serif; --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E0E0F; --ground:#161618; --fg:#F2F2F2; --muted:#A3A3A8; --line:#2C2C30; --red:#FF3B4E; --red-deep:#FF6B79; --red-soft:#3A1218; --card:#1B1B1E; --invert-bg:#000000; --invert-fg:#FFFFFF; color-scheme:dark; } }
 :root[data-theme="dark"] { --bg:#0E0E0F; --ground:#161618; --fg:#F2F2F2; --muted:#A3A3A8; --line:#2C2C30; --red:#FF3B4E; --red-deep:#FF6B79; --red-soft:#3A1218; --card:#1B1B1E; --invert-bg:#000000; --invert-fg:#FFFFFF; color-scheme:dark; }
+:root { color-scheme:light; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
@@ -268,7 +268,6 @@ footer small { font-size:13px; }
 .bap .chain span.e{background:#15803d;color:#fff}
 .bap .big{margin-top:22px;font:800 clamp(34px,8vw,58px)/1 var(--display);color:#15803d}
 .bap .big small{display:block;font:500 13px/1.4 var(--body, inherit);color:var(--muted);margin-top:8px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bap .big,:root:not([data-theme="light"]) .bap .dm:last-child{color:#4ade80}:root:not([data-theme="light"]) .bap .dm:last-child{background:#4ade80}}
 :root[data-theme="dark"] .bap .big{color:#4ade80}:root[data-theme="dark"] .bap .dm:last-child{background:#4ade80}
 .bap .cta{margin-top:36px;background:var(--invert-bg);color:var(--invert-fg);border-radius:14px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .bap .cta h3{font-size:clamp(22px,3.6vw,28px);max-width:none;color:var(--invert-fg)}
@@ -278,6 +277,48 @@ footer small { font-size:13px; }
 @media (max-width:820px){
  .bap .duo{grid-template-columns:minmax(0,1fr)}.bap .mid{display:none}.bap .seg{display:flex}
  .bap .duo[data-view=before] .pa,.bap .duo[data-view=after] .pb{display:none}
+}
+
+/* ===== phone menu ===== */
+.menu-btn { display:none; }
+@media (max-width:640px) {
+  .nav .inner { flex-wrap:nowrap; gap:10px; min-height:64px; }
+  .logo { gap:8px; } .logo svg { width:40px; height:39px; } .word { font-size:12px; letter-spacing:.8px; }
+  .links { gap:8px; flex-wrap:nowrap; margin-left:auto; }
+  .links .btn { min-height:40px; padding:0 10px; font-size:11px; white-space:nowrap; }
+  .menu-btn { display:grid; place-items:center; width:44px; height:44px; flex:none; border:2px solid var(--fg); border-radius:6px; background:var(--bg); color:var(--fg); cursor:pointer; }
+  .nav.open .links a:not(.btn) { display:block; }
+  .nav.open .links { position:absolute; left:0; right:0; top:100%; flex-direction:column; align-items:stretch; gap:0; background:var(--bg); border-bottom:3px solid var(--red); box-shadow:0 16px 30px rgba(0,0,0,.14); padding:4px 20px 18px; }
+  .nav.open .links a:not(.btn) { padding:16px 0; font-size:17px; border-bottom:1px solid var(--line); }
+  .nav.open .links .btn { margin-top:16px; justify-content:center; min-height:48px; font-size:13px; }
+}
+
+/* ===== phone: one hero picture that swaps ===== */
+.swap { display:none; }
+@media (max-width:760px) {
+  .hero-art.js { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .hero-art.js .pic { grid-area:1/1; transition:opacity .6s; }
+  .hero-art.js .pic:nth-child(2) { opacity:0; }
+  .hero-art.js.after .pic:nth-child(1) { opacity:0; } .hero-art.js.after .pic:nth-child(2) { opacity:1; }
+  .hero-art.js .swap { display:flex; grid-area:2/1; border:2px solid var(--fg); border-radius:999px; overflow:hidden; }
+  .swap button { flex:1; min-height:44px; border:0; background:var(--bg); color:var(--fg); font:700 14px/1.2 var(--display); cursor:pointer; }
+  .swap button.on { background:var(--fg); color:var(--bg); } .swap button.on:last-child { background:#15803d; color:#fff; }
+}
+/* ===== phone: short before/after list with one clear next step ===== */
+.bap .flip, .bap .taphint { display:none; }
+@media (max-width:820px) {
+  .bap .n { padding:10px 12px; margin-bottom:6px; }
+  .bap .n .top { align-items:center; } .bap .n .ico { margin-top:0; }
+  .bap .n:not(.open) .bd { display:none; }
+  .bap .n .top::after { content:"+"; flex:none; font:700 18px/1 var(--display); opacity:.6; width:12px; text-align:center; }
+  .bap .n.open .top::after { content:"\2212"; }
+  .bap .amt:not(.q) { margin-left:auto; } .bap .n .top > div:nth-child(2) { flex:1; min-width:0; }
+  .bap .amt.q { max-width:82px; }
+  .bap .clk b { font-size:40px; }
+  .bap .pa { border-color:#111; box-shadow:0 18px 50px rgba(0,0,0,.18); }
+  .bap .taphint { display:block; text-align:center; font-size:13px; color:var(--muted); margin:8px 0 0; }
+  .bap .flip { display:block; position:sticky; bottom:14px; z-index:15; width:100%; max-width:370px; margin:14px auto 0; min-height:52px; border:0; border-radius:999px; background:#15803d; color:#fff; font:800 15px/1.2 var(--display); text-transform:uppercase; letter-spacing:.5px; box-shadow:0 8px 22px rgba(0,0,0,.35); cursor:pointer; }
+  .bap .flip.back { background:#111; }
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://intelligentworkflowsystems.com/#org", "name": "Intelligent Workflow Systems", "url": "https://intelligentworkflowsystems.com/", "logo": "https://intelligentworkflowsystems.com/img/iw-signature-logo.png", "email": "info@intelligentworkflowsystems.com", "description": "Business workflow automation, helping small and medium-sized businesses across Cape Cod, Massachusetts and New England."}, {"@type": "ProfessionalService", "@id": "https://intelligentworkflowsystems.com/#service", "name": "Intelligent Workflow Systems", "url": "https://intelligentworkflowsystems.com/", "parentOrganization": {"@id": "https://intelligentworkflowsystems.com/#org"}, "serviceType": ["Business workflow automation", "Back-office automation", "Website and local SEO fixes"], "areaServed": [{"@type": "Place", "name": "Cape Cod, Massachusetts"}, {"@type": "Place", "name": "Massachusetts"}, {"@type": "Place", "name": "Hyannis, Massachusetts"}, {"@type": "Place", "name": "Barnstable County, Massachusetts"}, {"@type": "Place", "name": "New England"}], "email": "info@intelligentworkflowsystems.com"}]}</script>
@@ -296,6 +337,7 @@ footer small { font-size:13px; }
       <a href="/about.html">About</a>
       <a class="btn" href="#contact">Free check-up</a>
     </nav>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 5h16M3 11h16M3 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
@@ -429,12 +471,39 @@ function sync(){var all=document.querySelectorAll("#problems .n");for(var k=0;k<
 function arrows(){var m=$("bap-mid"),d=$("bap-duo");m.innerHTML="";var dt=d.getBoundingClientRect().top,mt=m.getBoundingClientRect().top;for(var i=0;i<R.length;i++){var a=row(bn,i);if(!a.offsetHeight)return;var r=a.getBoundingClientRect(),s=document.createElement("span");s.className="ar";s.innerHTML='<svg width="46" height="28" viewBox="0 0 46 28" aria-hidden="true"><path d="M2 11h24V5l18 9-18 9v-6H2z" fill="currentColor"/></svg>';s.style.top=(r.top-mt+r.height/2)+"px";m.appendChild(s)}}
 function tog(i){var a=row(bn,i),b=row(an,i),o=!a.classList.contains("open");[a,b].forEach(function(x){x.classList.toggle("open",o);x.setAttribute("aria-expanded",o)});sync()}
 document.querySelectorAll("#problems .n").forEach(function(n){n.addEventListener("click",function(){tog(+n.dataset.i)});n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(+n.dataset.i)}})});
-for(var q=0;q<R.length;q++)tog(q);
+if(!matchMedia('(max-width:820px)').matches)for(var q=0;q<R.length;q++)tog(q);
 var seg=$("bap-seg"),duo=$("bap-duo");
 seg.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){seg.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});duo.dataset.view=b.dataset.v;sync()})});
 window.addEventListener("load",sync);window.addEventListener("resize",sync);setTimeout(sync,300);
 })();
 </script>
 
+<script>
+(function(){var n=document.querySelector('header.nav'),b=n.querySelector('.menu-btn');
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+n.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+</script>
+<script>
+(function(){
+var art=document.querySelector('.hero-art'),bar=document.createElement('div');
+bar.className='swap';bar.innerHTML='<button type="button" class="on">Buried in busywork</button><button type="button">Automated</button>';
+art.appendChild(bar);art.classList.add('js');
+var b=bar.querySelectorAll('button'),timer;
+function show(a){art.classList.toggle('after',a);b[0].classList.toggle('on',!a);b[1].classList.toggle('on',a)}
+b[0].addEventListener('click',function(){clearInterval(timer);show(false)});
+b[1].addEventListener('click',function(){clearInterval(timer);show(true)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){show(!art.classList.contains('after'))},3500);
+
+var seg=document.getElementById('bap-seg'),duo=document.getElementById('bap-duo'),flip=document.createElement('button');
+flip.type='button';flip.className='flip';duo.after(flip);
+var hint=document.createElement('p');hint.className='taphint';hint.textContent='Tap any line to see more.';seg.after(hint);
+function label(){var a=duo.dataset.view==='after';flip.innerHTML=a?'&larr; Back to a typical week':'See it fixed &rarr;';flip.classList.toggle('back',a)}
+flip.addEventListener('click',function(){var to=duo.dataset.view==='after'?'before':'after';seg.querySelector('[data-v="'+to+'"]').click();
+ scrollTo({top:seg.getBoundingClientRect().top+scrollY-document.querySelector('header.nav').offsetHeight-10,behavior:'smooth'})});
+seg.addEventListener('click',label);label();
+})();
+</script>
 </body>
 </html>
