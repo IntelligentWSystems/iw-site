@@ -36,6 +36,7 @@ input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;fo
 textarea{min-height:92px;resize:vertical}
 input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 .bad{border-color:var(--red)!important;background:#FDECEE!important}
+.opts.bad{outline:2px solid var(--red);border-radius:8px;padding:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{font-weight:500;border:1px solid #B9B9C0;border-radius:99px;padding:8px 14px;margin:0;cursor:pointer;font-size:15px}
 .opts input{accent-color:var(--red);margin:0 6px 0 0;vertical-align:-1px}
@@ -99,9 +100,22 @@ var SECTIONS = [
   ['work','Photos of your work','files',{h:'Around 6 is great.'}],
   ['reviews','Reviews you want shown','area',{h:'Paste up to 5 reviews with the customer names, or a link to your Google listing.'}]
  ]],
- ['Web address and finish', 'Please never type passwords here.', [
-  ['domain','Your web address, if you own one, and where you bought it','text',{h:'"Not sure" is fine. We will help.'}],
-  ['newdomain','Need a new web address? List up to 3 choices, favorite first','area',{h:'Example: yourbusiness.com. We will check them, but we cannot guarantee any name is available.'}],
+ ['Your web address and email', 'This tells us how to set them up without breaking anything. Please never type passwords here.', [
+  ['owns','Do you already own a web address (like yourbusiness.com)?','radio',{r:1,o:['Yes','No (I need one)','Not sure']}],
+  ['domain','Your web address','text',{r:1,h:'Your best guess is fine.',show:['owns',['Yes','Not sure']]}],
+  ['registrar','Where was it bought, or who manages it?','text',{r:1,h:'For example GoDaddy, Namecheap, Squarespace, Wix or your web person. "Not sure" is fine.',show:['owns',['Yes','Not sure']]}],
+  ['access','Can you sign in to that account?','radio',{r:1,o:['Yes','Someone else can','No or not sure'],show:['owns',['Yes','Not sure']]}],
+  ['helper','Who manages it? Name and email or phone','text',{show:['access',['Someone else can','No or not sure']]}],
+  ['sitenow','Is there a website on that address now?','radio',{r:1,o:['Yes','No','Not sure'],show:['owns',['Yes','Not sure']]}],
+  ['mailuse','Does anyone send or receive email at that address (like you@yourbusiness.com)?','radio',{r:1,o:['Yes','No','Not sure'],show:['owns',['Yes','Not sure']]}],
+  ['mailboxes','Which email addresses, and where do you read them?','area',{r:1,h:'For example: info@, read in Gmail, Outlook or webmail. List any bill you pay for email. No passwords.',show:['mailuse',['Yes']]}],
+  ['newdomain','List up to 3 web address choices, favorite first','area',{r:1,h:'Example: yourbusiness.com. We will check them, but we cannot guarantee any name is available.',show:['owns',['No (I need one)']]}],
+  ['mailaddr','Your mailing address','area',{r:1,h:'A new web address is registered in your name, and registration requires it.',show:['owns',['No (I need one)']]}],
+  ['alias','Business email you would like on your web address','text',{h:'The part before the @, such as info or your first name.',show:['mailuse',['','No','Not sure']]}],
+  ['forward','Inbox that business email should forward to','email',{h:'Leave blank to use your quote request email. You will get a link to confirm it.',show:['mailuse',['','No','Not sure']]}],
+  ['permission','I give Intelligent Workflow Systems permission to set up and manage the website and email settings for my web address.','check',{r:1}]
+ ]],
+ ['Last details', 'Almost done.', [
   ['social','Facebook or Instagram links to include','text'],
   ['anything','Anything else we should know?','area'],
   ['rights','I own these photos and logo, or have permission to use them, and the reviews I shared may be quoted.','check',{r:1}],
@@ -164,7 +178,13 @@ function list(id, ul) {
     li.appendChild(x); ul.appendChild(li);
   });
 }
-function value(id, type) {
+var Q = {};
+SECTIONS.forEach(function (s) { s[2].forEach(function (q) { Q[q[0]] = q; }); });
+// A question with show:[id, answers] appears only when that earlier question has one of those answers. Hidden answers count as blank.
+function shown(id) { var c = (Q[id][3] || {}).show; return !c || c[1].indexOf(value(c[0], Q[c[0]][2])) >= 0; }
+function value(id, type) { return shown(id) ? raw(id, type) : ''; }
+function reveal() { each(function (q) { form.querySelector('[data-id="' + q[0] + '"]').hidden = !shown(q[0]); }); }
+function raw(id, type) {
   if (type === 'files') return picked[id].length ? picked[id].length + ' file(s)' : '';
   var n = form.querySelectorAll('[name="' + id + '"]');
   if (type === 'radio' || type === 'multi') return Array.prototype.filter.call(n, function (x) { return x.checked; }).map(function (x) { return x.value; }).join(', ');
@@ -175,10 +195,10 @@ function each(fn) { SECTIONS.forEach(function (s) { s[2].forEach(function (q) { 
 
 var KEY = 'iw-intake' + location.search;
 function progress() {
-  var n = 0, d = 0; each(function (q) { n++; if (value(q[0], q[2])) d++; });
+  reveal(); var n = 0, d = 0; each(function (q) { if (!shown(q[0])) return; n++; if (value(q[0], q[2])) d++; });
   var p = Math.round(d / n * 100); document.getElementById('pct').textContent = p + '% complete'; document.getElementById('fill').style.width = p + '%';
 }
-function save() { var o = {}; each(function (q) { if (q[2] !== 'files') o[q[0]] = value(q[0], q[2]); }); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+function save() { var o = {}; each(function (q) { if (q[2] !== 'files') o[q[0]] = raw(q[0], q[2]); }); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
 function restore() {
   var o = {}; try { o = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   each(function (q) {
@@ -190,7 +210,7 @@ function restore() {
   var b = new URLSearchParams(location.search).get('b');
   if (b) { document.getElementById('title').textContent = "Let's build " + b.slice(0, 80) + "'s new website"; var f = document.getElementById('business'); if (!f.value) f.value = b.slice(0, 160); }
 }
-form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) { e.target.classList.remove('bad'); } save(); progress(); });
+form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) { e.target.classList.remove('bad'); var g = f.querySelector('.opts'); if (g) g.classList.remove('bad'); } save(); progress(); });
 
 function post(data) {
   if (!ENDPOINT) return new Promise(function (ok) { setTimeout(function () { ok({ok:true}); }, 60); });
@@ -216,12 +236,12 @@ form.addEventListener('submit', function (e) {
   var first = null;
   each(function (q) {
     var o = q[3] || {}, box = form.querySelector('[data-id="' + q[0] + '"]'), v = value(q[0], q[2]);
-    var bad = (o.r && !v) || (q[2] === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
-    var t = box.querySelector('input,textarea'); t.classList.toggle('bad', !!bad); if (bad && !first) first = box;
+    var bad = shown(q[0]) && ((o.r && !v) || (q[2] === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)));
+    var t = box.querySelector('.opts') || box.querySelector('input,textarea'); t.classList.toggle('bad', !!bad); if (bad && !first) first = box;
   });
   if (first) { first.scrollIntoView({behavior:'smooth', block:'center'}); first.querySelector('input,textarea').focus({preventScroll:true}); return say('Please complete the highlighted items.'); }
   sending = true; btn.disabled = true; say('Sending your answers...');
-  var answers = []; each(function (q, section) { answers.push({section:section, label:q[1], value:value(q[0], q[2])}); });
+  var answers = []; each(function (q, section) { if (shown(q[0])) answers.push({section:section, label:q[1], value:value(q[0], q[2])}); });
   var queue = []; Object.keys(picked).forEach(function (k) { picked[k].forEach(function (f) { queue.push({kind:k, file:f}); }); });
   var start = Promise.resolve();
   if (!sid) {
