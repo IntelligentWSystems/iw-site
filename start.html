@@ -71,7 +71,7 @@ footer a{color:#fff}
 <form id="form" novalidate></form>
 <div id="done"><h2>Got it. Thank you.</h2><p id="doneText"></p></div>
 </main>
-<footer><div class="wrap">Intelligent Workflow Systems &middot; PO Box 477, Cummaquid, MA 02537<br><a href="mailto:info@intelligentworkflowsystems.com">info@intelligentworkflowsystems.com</a> &middot; <a href="https://intelligentworkflowsystems.com">intelligentworkflowsystems.com</a></div></footer>
+<footer><div class="wrap">Intelligent Workflow Systems &middot; PO Box 477, Cummaquid, MA 02537<br><a href="mailto:info@intelligentworkflowsystems.com">info@intelligentworkflowsystems.com</a> &middot; <a href="https://intelligentworkflowsystems.com">intelligentworkflowsystems.com</a> &middot; <a href="terms.html" target="_blank">Terms</a> &middot; <a href="privacy.html" target="_blank">Privacy</a></div></footer>
 
 <script>
 // Paste the Apps Script web-app address here. Empty = preview mode: nothing is sent.
@@ -119,7 +119,8 @@ var SECTIONS = [
   ['social','Facebook or Instagram links to include','text'],
   ['anything','Anything else we should know?','area'],
   ['rights','I own these photos and logo, or have permission to use them. I let Intelligent Workflow Systems resize them and use them, with the reviews I shared, to build, preview, speed-test and run my website. I understand anyone who has a preview address can open it.','check',{r:1}],
-  ['terms','I understand the website is $298, paid only after I approve it. Hosting is included for the first year; after that, I can manage my own website and pay for web hosting directly, or choose the Site Management Plan at $25 a month. My web address is registered in my name. A new one includes its first year; renewals after that, or for an address I already own, are my cost and responsibility, separate from the plan. If it lapses, my website and forwarding email can stop working.','check',{r:1}],
+  ['terms','I understand the website is $298, paid only after I approve it. Hosting is included for the first year; after that, I can manage my own website and arrange my own web hosting, or choose the Site Management Plan at $25 a month, paid in advance. My web address is registered in my name. A new one includes its first year; renewals after that, or for an address I already own, are my cost and responsibility, separate from the plan. If it lapses, my website and forwarding email can stop working.','check',{r:1}],
+  ['agree','I have read and agree to the Intelligent Workflow Systems terms, version 2026-11-30.','check',{r:1,link:['Read the terms','terms.html']}],
   ['feedback','If I am happy with my site, you may ask me for a short testimonial.','check']
  ]]
 ];
@@ -137,6 +138,7 @@ SECTIONS.forEach(function (s, i) {
     if (type === 'check') {
       var l = el('label', {class:'check'}); l.appendChild(el('input', {type:'checkbox', name:id}));
       var sp = el('span', {}, q[1] + ' '); if (o.r) sp.appendChild(el('span', {class:'req'}, '*')); l.appendChild(sp); box.appendChild(l);
+      if (o.link) box.appendChild(el('a', {href:o.link[1], target:'_blank', rel:'noopener'}, o.link[0]));
     } else {
       var group = type === 'radio' || type === 'multi';
       var lab = el(group ? 'div' : 'label', group ? {class:'q'} : {for:id}, q[1] + ' ');
