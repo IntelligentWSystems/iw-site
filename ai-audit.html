@@ -356,6 +356,11 @@ footer small { font-size:13px; }
 .au-faq details[open] summary::after{content:"\2212"}
 .au-faq summary::-webkit-details-marker{display:none}
 .au-faq p{color:var(--muted);margin-top:10px;font-size:16.5px;max-width:700px}
+.au-price2{display:flex;align-items:center;justify-content:center;gap:22px;margin:2px 0 4px}
+.au-price2 .amt{font:800 clamp(68px,11vw,112px)/.9 var(--display);color:var(--red);letter-spacing:-.03em}
+.au-price2 .split{text-align:left;border-left:3px solid var(--red);padding-left:20px;max-width:270px;font:600 18px/1.35 var(--body)}
+.au-price2 .split b{display:block;font:800 21px/1.2 var(--display);margin-bottom:4px}
+@media(max-width:520px){.au-price2{flex-direction:column;gap:8px}.au-price2 .split{text-align:center;border-left:0;padding-left:0;max-width:none}}
 .au-cta .inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}.au-cta .lede{margin:0 auto}.au-pricing{font:600 17px/1.4 var(--body);color:var(--fg);max-width:620px}.au-pricing b{font:800 30px/1 var(--display);margin-right:6px}.au-mid{background:var(--red-soft)}
 .au-price{background:var(--ground);border-radius:12px;padding:22px 24px;margin-top:6px}
 .au-price b{font:800 22px/1.2 var(--display);display:block;margin-bottom:6px}
@@ -442,14 +447,14 @@ footer small { font-size:13px; }
   <section class="band sec au-cta au-mid" aria-label="Schedule your AI Audit">
     <div class="inner">
       <h2>Ready to see what yours is worth?</h2>
-      <p class="au-pricing"><b>$199</b> &middot; 50% ($99.50) to reserve your time, 50% ($99.50) when your report is delivered</p>
+      <div class="au-price2"><div class="amt">$199</div><div class="split"><b>Half paid now.</b><span>Half when we deliver your audit report.</span></div></div>
       <p><a class="btn" href="/schedule-audit.html">Schedule my AI Audit</a></p>
     </div>
   </section>
 
-  <section class="how band sec" id="how" aria-labelledby="au-how-h">
+  <section class="how band sec" id="how" aria-label="How it works">
     <div class="inner">
-      <div class="sec-head"><div class="eyebrow">How it works</div><h2 id="au-how-h">You talk for 30 to 45 minutes. We do the rest.</h2></div>
+      <div class="sec-head"><div class="eyebrow">How it works</div></div>
       <ol class="steps">
         <li><span class="c">1</span><h3>Book your call</h3><p>Pick a time that works around your jobs. Phone or video, your choice.</p></li>
         <li><span class="c">2</span><h3>Tell us how it runs</h3><p>We ask simple questions about your calls, quotes, invoices and customers. With your OK, we record it so you never fill out a form.</p></li>
@@ -474,9 +479,9 @@ footer small { font-size:13px; }
 
   <section class="band sec" aria-labelledby="au-proof-h" style="background:var(--ground)">
     <div class="inner">
-      <div class="sec-head"><div class="eyebrow">We did it to ourselves first</div><h2 id="au-proof-h">What an audit found at a 900-family youth sports club</h2><p class="lede">Before we offered this to anyone else, we ran it on Cape Cod Field Hockey Club. The club is run by the same person who runs this company.</p></div>
+      <div class="sec-head"><div class="eyebrow">We did it to ourselves first</div><h2 id="au-proof-h">What an audit found at a 900-family youth sports club</h2><p class="lede">Before we offered this to anyone else, we ran it on a youth sports club run by the same person who runs this company.</p></div>
       <div class="au-proof">
-        <div><b>40% didn&rsquo;t return</b><span>Nobody knew how many indoor players left each year until we pulled the numbers. You can&rsquo;t fix a leak you can&rsquo;t see.</span></div>
+        <div><b>Discovered real turnover rate</b><span>Nobody knew how many indoor players left each year until we pulled the numbers. You can&rsquo;t fix a leak you can&rsquo;t see.</span></div>
         <div><b>25 emails captured</b><span>Sold-out clinics sent visitors away with nothing. A waitlist captured about 25 people, and 2 of them refilled spots.</span></div>
         <div><b>3&ndash;5% open rate</b><span>Email opens rarely passed 3&ndash;5%, and the club never knew whether messages reached inboxes. Now every send is on-brand and professional.</span></div>
       </div>
@@ -502,7 +507,7 @@ footer small { font-size:13px; }
     <div class="inner">
       <h2 id="au-book-h">Find out what it&rsquo;s costing you to wait</h2>
       <p class="lede">One 30 to 45 minute conversation. A report with a dollar figure on every opportunity, within 7 days of your call.</p>
-      <p class="au-pricing"><b>$199</b> &middot; 50% ($99.50) to reserve your time, 50% ($99.50) when your report is delivered</p>
+      <div class="au-price2"><div class="amt">$199</div><div class="split"><b>Half paid now.</b><span>Half when we deliver your audit report.</span></div></div>
       <p><a class="btn" href="/schedule-audit.html">Schedule my AI Audit</a></p>
     </div>
   </section>
