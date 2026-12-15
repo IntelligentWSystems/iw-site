@@ -419,7 +419,7 @@ footer small { font-size:13px; }
 <script>
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzcTVv_LugiB8lim9TmVgHC7BG7wug9SnYFvvggbdMQHh9OPhGvhneFJ2mneuibPc9E/exec'; /* TODO-PUBLISH: same Apps Script web app address as the booking form */
-  var PAY_URL = 'PASTE_STRIPE_PAYMENT_LINK'; /* TODO-PUBLISH: Stripe Payment Link for the $99.50 booking payment; success page = /audit-confirmed.html */
+  var PAY_URL = 'https://buy.stripe.com/00w28r6CicHg8Rrd68asg01'; /* Stripe Payment Link, $99.50 booking payment, live mode; success page = /audit-confirmed.html */
   var VER = '2026-12-14', ag = document.getElementById('agree'), pay = document.getElementById('pay'), err = document.getElementById('errMsg');
   var s = null; try { s = JSON.parse(sessionStorage.getItem('iwAudit') || 'null'); } catch (x) {}
   if (!s) { location.replace('/schedule-audit.html'); return; }
