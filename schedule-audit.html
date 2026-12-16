@@ -439,7 +439,7 @@ footer small { font-size:13px; }
   f.addEventListener('submit', function (e) {
     e.preventDefault(); err.hidden = true;
     var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
-    var ns = document.getElementById('nosite').checked; if (ns) d.site = 'No website'; else if (!d.site) { fail('Please add your website address, or tick the box if you don't have one.'); return; }
+    var ns = document.getElementById('nosite').checked; if (ns) d.site = 'No website'; else if (!d.site) { fail('Please add your website address, or tick the box if you don\'t have one.'); return; }
     var av = ['av1', 'av2', 'av3'].map(function (id) { return document.getElementById(id).value; });
     if (av.some(function (v) { return !v; })) { fail('Please give us three dates and times you are available.'); return; }
     var now = Date.now(); if (av.some(function (v) { return new Date(v).getTime() < now; })) { fail('Please choose dates and times in the future.'); return; }
